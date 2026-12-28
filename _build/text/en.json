@@ -1,0 +1,119 @@
+{
+ "page_title": "Gurgen Karapetyan | Microbiology, Molecular Biology, Bioinformatics",
+ "description": "Gurgen Karapetyan is a researcher and PhD student in Yerevan, Armenia, working in microbiology, molecular biology and bioinformatics. Publications and contacts.",
+ "og_description": "Microbiology, molecular biology and bioinformatics. Researcher and PhD student in Yerevan, Armenia.",
+ "share_alt": "Gurgen Karapetyan. Biology, decoded. A glowing DNA double helix on a dark background",
+ "share_fields": "Microbiology, molecular biology and bioinformatics",
+ "name": "Gurgen Karapetyan",
+ "nav_label": "Main",
+ "lang_label": "Language",
+ "nav_research": "Research",
+ "nav_experience": "Experience",
+ "nav_publications": "Publications",
+ "nav_contact": "Contact",
+ "hero_1": "Biology,",
+ "hero_2": "decoded.",
+ "lede": "I’m a researcher and PhD student in Yerevan, Armenia. I work in microbiology, molecular biology and bioinformatics.",
+ "email_button": "Email me",
+ "research_title": "Where computation meets biology.",
+ "research_intro": "I work across biological scales, from whole microbial communities to single genes and sequencing reads.",
+ "micro_title": "Microbiology",
+ "micro_text": "Bacteria, microbial communities and parasites.",
+ "micro_pills": [
+  "Bacteriology",
+  "Microbiome",
+  "Parasitology"
+ ],
+ "mol_title": "Molecular biology",
+ "mol_text": "Genes, genomes and the mechanisms behind them.",
+ "mol_pills": [
+  "Genetics",
+  "Molecular genetics",
+  "Genome stability"
+ ],
+ "bio_title": "Bioinformatics",
+ "bio_text": "Sequencing data, from quality control to biological meaning.",
+ "bio_pills": [
+  "NGS",
+  "RNA-seq",
+  "Metagenomics",
+  "Cancer genomics"
+ ],
+ "exp_title": "Experience",
+ "exp1": [
+  "May 2025 to present",
+  "Researcher",
+  "Scientific Center of Zoology and Hydroecology.",
+  "Bioinformatics, molecular biology and genetics"
+ ],
+ "exp2": [
+  "July 2025 to October 2026",
+  "Bioinformatician",
+  "BostonGene.",
+  "Cancer genomics and analysis of NGS data"
+ ],
+ "exp3": [
+  "September 2025 to present",
+  "PhD student",
+  "Medical microbiology and bacteriology"
+ ],
+ "tools_title": "From raw data to evidence.",
+ "tools_intro": "A mixed toolkit of data engineering, statistics and bioinformatics.",
+ "tools_groups": [
+  "Engineering",
+  "Data",
+  "Bioinformatics"
+ ],
+ "tools_data_pills": [
+  "Statistics",
+  "Quality control",
+  "Visualization",
+  "Workflow design"
+ ],
+ "tools_bio_pills": [
+  "NGS",
+  "RNA-seq",
+  "Metagenomics",
+  "Comparative genomics",
+  "Microbial genomics"
+ ],
+ "pubs_title": "Publications",
+ "pubs_intro": "The full record is on {orcid} and {scholar}.",
+ "pubs_loading": "Loading from ORCID…",
+ "pubs_failed": "The list could not be loaded right now. The links to ORCID and Google Scholar on this page always work.",
+ "pubs_more": "Show all {n}",
+ "work_types": [
+  "Preprint",
+  "Book chapter",
+  "Book",
+  "Conference paper",
+  "Conference abstract",
+  "Conference poster",
+  "Dissertation or thesis",
+  "Data set",
+  "Report",
+  "Software"
+ ],
+ "contact_title": "Get in touch",
+ "contact_email": "Email",
+ "contact_scholar": "Research profile",
+ "ld_jobs": [
+  "Researcher",
+  "PhD student"
+ ],
+ "ld_org": "Scientific Center of Zoology and Hydroecology",
+ "ld_city": "Yerevan",
+ "ld_description": "Researcher and PhD student in Yerevan, Armenia, working in microbiology, molecular biology and bioinformatics.",
+ "ld_topics": [
+  "Microbiology",
+  "Molecular biology",
+  "Bioinformatics",
+  "Bacteriology",
+  "Parasitology",
+  "Genetics",
+  "Genomics",
+  "Metagenomics",
+  "NGS",
+  "RNA-seq"
+ ]
+}

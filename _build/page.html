@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page_title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="author" content="{{name}}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="KxRiAEDLluoWmqNUcyyYMnuXRH112ObEyKPYxDpxwGo">
+<meta name="theme-color" content="#060a17">
+<link rel="canonical" href="{{url}}">
+{{alternates}}
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+
+<meta property="og:title" content="{{name}}">
+<meta property="og:description" content="{{og_description}}">
+<meta property="og:site_name" content="Gurgen Karapetyan">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="{{url}}">
+<meta property="og:locale" content="{{locale}}">
+<meta property="og:image" content="{{site}}img/{{share}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{share_alt}}">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{{ld}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:slnt,wght@-12..0,300..700&family=Google+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<nav class="shell" aria-label="{{nav_label}}">
+  <a class="brand" href="#top" aria-label="{{name}}"><span class="logo">GK</span><b>{{name}}</b></a>
+  <div class="links">
+    <a href="#research">{{nav_research}}</a>
+    <a href="#experience">{{nav_experience}}</a>
+    <a href="#publications">{{nav_publications}}</a>
+    <a class="cta" href="#contact">{{nav_contact}}</a>
+    <div class="langs" role="group" aria-label="{{lang_label}}">{{langs}}</div>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="shell">
+      <h1><span class="name">{{name}}</span> <span>{{hero_1}}</span> <span class="grad">{{hero_2}}</span></h1>
+      <p class="lede">{{lede}}</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:karagurgen23@gmail.com">{{email_button}}</a>
+        <a class="btn" href="{{scholar_url}}">Google Scholar ↗</a>
+        <a class="btn" href="https://github.com/kgurgen97">GitHub ↗</a>
+      </div>
+    </div>
+    <canvas id="dna" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="shell" id="research">
+    <h2 class="reveal">{{research_title}}</h2>
+    <p class="intro reveal">{{research_intro}}</p>
+    <div class="cards">
+{{cards}}
+    </div>
+  </section>
+
+  <section class="shell" id="experience">
+    <h2 class="reveal">{{exp_title}}</h2>
+    <ol class="rows">
+{{rows}}
+    </ol>
+  </section>
+
+  <section class="shell split" id="tools">
+    <div class="reveal">
+      <h2>{{tools_title}}</h2>
+      <p class="intro">{{tools_intro}}</p>
+    </div>
+    <div class="reveal">
+{{tools}}
+    </div>
+  </section>
+
+  <section class="shell split" id="publications">
+    <div class="reveal">
+      <h2>{{pubs_title}}</h2>
+      <p class="intro">{{pubs}}</p>
+    </div>
+    <div class="reveal">
+      <!-- From the public ORCID record. site.js refreshes this list on every visit; the copy written here is for search engines, which ORCID does not let in -->
+      <ul class="papers" id="papers" data-orcid="{{orcid}}" data-words="{{words}}">
+{{papers}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="shell" id="contact">
+    <div class="contact reveal">
+      <h2>{{contact_title}}</h2>
+      <div class="tiles">
+{{tiles}}
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="shell">
+  {{names}}
+</footer>
+
+<script src="/site.js" defer></script>
+</body>
+</html>

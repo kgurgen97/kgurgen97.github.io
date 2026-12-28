@@ -6,6 +6,9 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function helix(canvas) {
   const gl = canvas.getContext("webgl", { alpha: true, antialias: true });
   if (!gl) return;
+  // The system can take the graphics away: start again on a fresh canvas when it comes back
+  canvas.addEventListener("webglcontextlost", e => e.preventDefault());
+  canvas.addEventListener("webglcontextrestored", () => { const fresh = canvas.cloneNode(); canvas.replaceWith(fresh); helix(fresh); });
 
   const SEQUENCE = "CATGCCTAT", PAIR = { A: "T", T: "A", G: "C", C: "G" };
   const TINT = { A: [.36, .95, .90], T: [.36, .62, 1], G: [.60, .48, 1], C: [.50, .93, .74] };
@@ -221,7 +224,7 @@ function helix(canvas) {
 
   let visible = true, frame = 0;
   const loop = ms => { draw(ms); frame = visible && !calm ? requestAnimationFrame(loop) : 0; };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !frame && !calm) frame = requestAnimationFrame(loop); }).observe(canvas);
+  new IntersectionObserver(all => { visible = all[all.length - 1].isIntersecting; if (visible && !frame && !calm) frame = requestAnimationFrame(loop); }).observe(canvas);
   new ResizeObserver(() => draw(performance.now())).observe(canvas);
   loop(performance.now());
 }
@@ -262,24 +265,26 @@ const drawings = {
 /* A canvas that fills its card, draws only while it is on screen, and holds a finished still when motion is unwanted */
 function stage(el, make) {
   const canvas = el.appendChild(document.createElement("canvas")), g = canvas.getContext("2d");
-  let scene, w = 0, h = 0, last = 0, frame = 0, visible = false;
+  let scene, w = 0, h = 0, last = 0, frame = 0, visible = false, ratio = 0;
   const draw = dt => { g.clearRect(0, 0, w, h); g.save(); scene(dt); g.restore(); };
+  const fit = () => {
+    const r = Math.min(devicePixelRatio || 1, 2), same = el.clientWidth === w && el.clientHeight === h;
+    if (same && r === ratio || !el.clientWidth) return;
+    w = el.clientWidth; h = el.clientHeight; ratio = r;
+    canvas.width = w * r; canvas.height = h * r;
+    g.scale(r, r);
+    if (!same) scene = make(g, w, h);
+    draw(0);
+  };
   const loop = ms => {
+    if (Math.min(devicePixelRatio || 1, 2) !== ratio) fit();   // moved to a sharper screen
     draw(Math.min((ms - last) / 1000, .05));
     last = ms;
     frame = visible ? requestAnimationFrame(loop) : 0;
   };
-  new ResizeObserver(() => {
-    if (el.clientWidth === w && el.clientHeight === h || !el.clientWidth) return;
-    const r = Math.min(devicePixelRatio || 1, 2);
-    w = el.clientWidth; h = el.clientHeight;
-    canvas.width = w * r; canvas.height = h * r;
-    g.scale(r, r);
-    scene = make(g, w, h);
-    draw(0);
-  }).observe(el);
-  if (!calm) new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
+  new ResizeObserver(fit).observe(el);
+  if (!calm) new IntersectionObserver(all => {
+    visible = all[all.length - 1].isIntersecting;   // several entries can arrive together, only the last is current
     if (visible && !frame) { last = performance.now(); frame = requestAnimationFrame(loop); }
   }, { threshold: .2 }).observe(el);
 }
@@ -437,7 +442,7 @@ async function publications(list) {
   const built = list.children.length > 0;   // the copy written into the page stays until a fresh one arrives
   if (!built) { list.classList.add("wait"); say(words.loading); }
   try {
-    const answer = await fetch(`https://pub.orcid.org/v3.0/${id}/works`, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(12000) });
+    const answer = await fetch(`https://pub.orcid.org/v3.0/${id}/works`, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout?.(12000) });
     if (!answer.ok) throw new Error("ORCID answered " + answer.status);
     const works = (await answer.json()).group.map(({ "work-summary": versions }) => {
       // One work can be on the record twice (added by hand and by Crossref): take the preferred one, fill its gaps from the other
@@ -448,7 +453,7 @@ async function publications(list) {
       const url = pick(v => /^https?:/.test(v.url?.value) && v.url.value);
       const type = versions[0].type;
       return {
-        title: versions[0].title.title.value.replace(/<[^>]+>/g, ""),
+        title: versions[0].title.title.value.replace(/<\/?[a-z][^>]*>/gi, ""),
         href: doi ? "https://doi.org/" + doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, "") : url || "https://orcid.org/" + id,
         about: [words.types[type], pick(v => v["journal-title"]?.value), date.year?.value].filter(Boolean).join(", "),
         when: ["year", "month", "day"].map(k => (date[k]?.value || "").padStart(4, "0")).join()

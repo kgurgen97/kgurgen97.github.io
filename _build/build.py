@@ -46,7 +46,7 @@ def orcid_works():
         doi = pick(lambda v: next((e["external-id-value"] for e in ids(v) if e["external-id-type"] == "doi" and e["external-id-relationship"] == "self"), ""))
         url = pick(lambda v: (v["url"] or {}).get("value", ""))
         works.append({
-            "title": re.sub(r"<[^>]+>", "", versions[0]["title"]["title"]["value"]),
+            "title": re.sub(r"</?[a-zA-Z][^>]*>", "", versions[0]["title"]["title"]["value"]),
             "href": "https://doi.org/" + re.sub(r"^https?://(dx\.)?doi\.org/", "", doi) if doi
                     else url if re.match("https?:", url) else f"https://orcid.org/{ORCID}",
             "type": versions[0]["type"], "venue": pick(lambda v: (v["journal-title"] or {}).get("value")), "year": part("year"),

@@ -70,7 +70,7 @@ nav{
 .langs [aria-current] svg{box-shadow:0 0 0 2px #0b1330,0 0 0 3.5px var(--cyan)}
 
 /* First screen */
-.hero{position:relative;overflow:clip;display:grid;align-items:center;min-height:max(100svh,640px);margin-top:-72px;padding-block:120px 72px}
+.hero{position:relative;overflow:hidden;overflow:clip;display:grid;align-items:center;min-height:max(100svh,640px);margin-top:-72px;padding-block:120px 72px}
 #dna{
   position:absolute;z-index:-1;top:0;right:0;width:66vw;height:100%;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(#000 74%,transparent);
@@ -199,9 +199,10 @@ footer{padding-block:44px 52px;color:var(--muted);font-size:.95rem}
   .actions .primary{flex-basis:100%}
   .tiles{grid-template-columns:minmax(0,1fr)}
 }
-@media(min-width:481px) and (max-width:760px){.brand b{display:inline}}
+@media(min-width:521px) and (max-width:760px){.brand b{display:inline}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .cell,.tail{animation:none}
   .js .reveal{transition:none;opacity:1;transform:none}
 }
+@media print{.js .reveal{opacity:1;transform:none}}

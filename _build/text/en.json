@@ -57,6 +57,12 @@
   "PhD student",
   "Medical microbiology and bacteriology"
  ],
+ "fund_title": "Funding",
+ "fund1": [
+  "Grant 25AA-4A009",
+  "Principal investigator",
+  "Higher Education and Science Committee of the Republic of Armenia"
+ ],
  "tools_title": "From raw data to evidence.",
  "tools_intro": "A mixed toolkit of data engineering, statistics and bioinformatics.",
  "tools_groups": [
@@ -102,6 +108,7 @@
   "PhD student"
  ],
  "ld_org": "Scientific Center of Zoology and Hydroecology",
+ "ld_funder": "Higher Education and Science Committee of the Republic of Armenia",
  "ld_city": "Yerevan",
  "ld_description": "Researcher and PhD student in Yerevan, Armenia, working in microbiology, molecular biology and bioinformatics.",
  "ld_topics": [

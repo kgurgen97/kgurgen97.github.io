@@ -118,6 +118,11 @@ def person(code, t):
             "worksFor": {"@type": "ResearchOrganization", "name": t["ld_org"], "url": "https://sczhe.sci.am/"},
             "address": {"@type": "PostalAddress", "addressLocality": t["ld_city"], "addressCountry": "AM"},
             "knowsAbout": t["ld_topics"],
+            "funding": {
+                "@type": "Grant",
+                "identifier": "25AA-4A009",
+                "funder": {"@type": "Organization", "name": t["ld_funder"], "url": "https://www.hesc.am/"},
+            },
             "sameAs": [
                 "https://github.com/kgurgen97", SCHOLAR, f"https://orcid.org/{ORCID}",
                 "https://www.linkedin.com/in/gurgen-karapetyan-172612274/", "https://t.me/CATGCCTAT",
@@ -162,6 +167,7 @@ def page(code):
         "langs": "".join(flag(c, c == code) for c in LANGS),
         "cards": "\n".join([card(t, "micro", "microscope", 0), card(t, "mol", "gel", .1), card(t, "bio", "reads", .2)]),
         "rows": "\n".join(row(*t[k]) for k in ("exp1", "exp2", "exp3")),
+        "fund_rows": row(*t["fund1"]),
         "tools": "\n".join([
             group(t["tools_groups"][0], ["Python", "Bash", "SQL", "Git", "Linux", "Jupyter", "AWS"]),
             group(t["tools_groups"][1], ["pandas", "NumPy"] + t["tools_data_pills"]),

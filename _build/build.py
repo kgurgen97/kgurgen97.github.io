@@ -12,7 +12,8 @@ ROOT = HERE.parent
 SITE = "https://gurgenkarapetyan.is-a.dev/"
 ORCID = "0009-0005-5509-2576"
 SCHOLAR = "https://scholar.google.com/citations?user=DuHngykAAAAJ"
-TODAY = datetime.date.today().isoformat()
+NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()  # Google wants a full date and time here
+TODAY = NOW[:10]
 LANGS = {  # code: (path, name, Open Graph locale). English is the default: it is the page at the root
     "en": ("", "English", "en_US"),
     "hy": ("hy/", "Հայերեն", "hy_AM"),
@@ -104,7 +105,7 @@ def person(code, t):
         "url": SITE + LANGS[code][0],
         "name": t["page_title"],
         "inLanguage": code,
-        "dateModified": TODAY,
+        "dateModified": NOW,
         "mainEntity": {
             "@type": "Person",
             "@id": SITE + "#person",
